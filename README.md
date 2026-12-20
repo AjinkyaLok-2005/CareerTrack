@@ -69,43 +69,47 @@ prevent unauthorized access to other users' records.
 
 ## Project Structure
 
+
 ```text
 CareerTrack/
-├── frontend/
-│   ├── src/
-│   │   ├── services/
-│   │   │   ├── api.js
-│   │   │   ├── authService.js
-│   │   │   ├── applicationService.js
-│   │   │   └── dashboardService.js
-│   │   ├── App.jsx
-│   │   ├── DashboardChart.jsx
-│   │   ├── constants.js
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── package.json
-│   └── vite.config.js
-├── backend/
-│   ├── src/
-│   │   ├── config/
-│   │   │   └── db.js
-│   │   ├── models/
-│   │   │   ├── User.js
-│   │   │   └── Application.js
-│   │   ├── auth.js
-│   │   ├── applications.js
-│   │   ├── app.js
-│   │   └── server.js
-│   ├── tests/
-│   ├── .env.example
-│   └── package.json
-├── docs/
-│   ├── screenshots/
-│   ├── ARCHITECTURE.md
-│   ├── DEVELOPMENT_LOG.md
-│   └── PROJECT_CONTEXT.md
-├── .gitignore
-└── README.md
+|-- frontend/
+|   |-- src/
+|   |   |-- services/
+|   |   |   |-- api.js
+|   |   |   |-- authService.js
+|   |   |   |-- applicationService.js
+|   |   |   `-- dashboardService.js
+|   |   |-- App.jsx
+|   |   |-- DashboardChart.jsx
+|   |   |-- constants.js
+|   |   |-- index.css
+|   |   `-- main.jsx
+|   |-- package.json
+|   `-- vite.config.js
+|-- backend/
+|   |-- src/
+|   |   |-- config/
+|   |   |   `-- db.js
+|   |   |-- models/
+|   |   |   |-- User.js
+|   |   |   `-- Application.js
+|   |   |-- auth.js
+|   |   |-- applications.js
+|   |   |-- app.js
+|   |   `-- server.js
+|   |-- tests/
+|   |   |-- auth.test.js
+|   |   `-- applications.test.js
+|   |-- .env.example
+|   `-- package.json
+|-- docs/
+|   |-- screenshots/
+|   |-- ARCHITECTURE.md
+|   |-- DEVELOPMENT_LOG.md
+|   `-- PROJECT_CONTEXT.md
+|-- dev_log.md
+|-- .gitignore
+`-- README.md
 ```
 
 ## Installation and Setup
@@ -232,15 +236,17 @@ Origin: http://localhost:3000
 - Secure cookies in HTTPS production environments.
 - Trusted-origin validation.
 - Backend-enforced application ownership.
+- Explicit rejection of client-supplied application ownership fields.
 - Email and password validation.
 - Required application field validation.
 - Date, URL and status validation.
 - Centralized error handling.
 - Sensitive configuration stored in environment variables.
 
+
 ## Testing
 
-Run automated backend tests:
+Run automated backend tests from the backend directory:
 
 ```bash
 cd backend
@@ -253,26 +259,63 @@ On Windows, if PowerShell blocks npm scripts:
 npm.cmd test
 ```
 
-### Verification Results
+### Automated Test Results
+
+| Test Suite | Tests | Passed | Failed |
+|---|---:|---:|---:|
+| Authentication | 8 | 8 | 0 |
+| Application Management and Dashboard | 7 | 7 | 0 |
+| **Total** | **15** | **15** | **0** |
+
+- Test files passed: 2/2
+- Test pass rate: 100%
+- Execution duration: 4.33 seconds
+
+Authentication tests use mocked database operations alongside actual password hashing, JWT and cookie handling.
+
+Application and dashboard tests use an isolated MongoDB test database that is automatically cleaned up after execution.
+
+### Functional Verification Results
 
 | Test | Result |
 |---|---|
 | MongoDB connectivity | Passed |
 | Backend health endpoint | Passed |
-| Automated authentication tests | 8/8 Passed |
-| Initial frontend production build | Passed |
 | Backend syntax verification | Passed |
-| Integrated frontend build | Pending |
-| Registration and login workflows | Pending |
-| Application CRUD operations | Pending |
-| Search and filtering | Pending |
-| Dashboard statistics | Pending |
-| Database persistence | Pending |
-| User data isolation | Pending |
-| Automated CRUD and dashboard tests | Pending |
+| Integrated frontend production build | Passed (984 ms) |
+| User registration | Passed |
+| User login and logout | Passed |
+| Session persistence | Passed |
+| Protected route access | Passed |
+| Create application | Passed |
+| View application details | Passed |
+| Edit application | Passed |
+| Delete application | Passed |
+| Search by company and job role | Passed |
+| Status filtering | Passed |
+| Combined search and filtering | Passed |
+| Dashboard statistics and visualization | Passed |
+| Database persistence | Passed |
+| User data isolation | Passed |
+| Input and ownership validation | Passed |
+| Database error handling | Passed |
 
-Authentication tests use mocked database operations
-alongside actual password hashing, JWT and cookie handling.
+### Bug Fix During Testing
+
+The initial automated test execution passed 14 out of 15 tests.
+
+The failing test identified a mismatch in ownership validation:
+client-supplied userId fields were ignored rather than explicitly rejected.
+
+The backend validation was updated to reject attempts to specify
+or modify application ownership with HTTP 400 Bad Request.
+
+After the fix, all 15 automated tests passed without modifying
+the test expectations.
+
+Final integrated testing and this validation improvement were
+completed after the initial assessment submission.
+
 
 ## AI-Assisted Development
 
@@ -300,12 +343,40 @@ required some development tasks to be completed manually.
 Detailed activities and verification are recorded in the
 [Development Log](docs/DEVELOPMENT_LOG.md).
 
+
 ## Screenshots
 
-Application screenshots are maintained in `docs/screenshots/`.
+The following screenshots were captured from the integrated
+application after successful end-to-end testing.
 
-Final integrated screenshots will be added after
-end-to-end verification.
+### Login Page
+
+![Login Page](docs/screenshots/login.jpeg)
+
+### Registration Page
+
+![Registration Page](docs/screenshots/register.jpeg)
+
+### Dashboard
+
+![Dashboard](docs/screenshots/dashboard.jpeg)
+
+### My Applications
+
+![My Applications](docs/screenshots/applications.jpeg)
+
+### Add Application
+
+![Add Application](docs/screenshots/add-applications.jpeg)
+
+### Edit Application
+
+![Edit Application](docs/screenshots/edit-applications.jpeg)
+
+### Application Details
+
+![Application Details](docs/screenshots/application-details.jpeg)
+
 
 ## Known Limitations
 

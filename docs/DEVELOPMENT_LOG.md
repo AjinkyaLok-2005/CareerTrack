@@ -260,42 +260,145 @@ were preserved.
 The core MERN application implementation was completed.
 Integrated functional verification is tracked below.
 
+
 ## Activity 8 — Testing and Submission
 
-### Verification Results
+### Initial Submission
+
+- Completed the core MERN application implementation.
+- Prepared project documentation and setup instructions.
+- Consolidated the implementation into the main branch.
+- Pushed the project to the public GitHub repository.
+- Submitted the repository URL for the assessment.
+
+Final integrated testing and documentation improvements
+were performed after the initial submission.
+
+### Automated Backend Testing
+
+Executed the complete backend test suite using:
+
+```powershell
+npm.cmd test
+```
+
+The initial execution returned:
+
+- Passed tests: 14
+- Failed tests: 1
+
+The failing test identified an ownership validation
+mismatch. Client-supplied userId fields were ignored
+instead of being explicitly rejected.
+
+### Corrective Action
+
+With ChatGPT assistance, reviewed the application
+validation logic and added explicit rejection of
+client-supplied ownership fields.
+
+The fix applies to both application creation and
+update requests.
+
+Reran the complete test suite without modifying
+the test expectations.
+
+### Final Automated Test Results
+
+| Test Suite | Passed | Failed |
+|---|---:|---:|
+| Authentication | 8 | 0 |
+| Application Management and Dashboard | 7 | 0 |
+| Total | 15 | 0 |
+
+- Test files passed: 2/2
+- Test pass rate: 100%
+- Execution duration: 4.33 seconds
+
+Application tests use an isolated MongoDB test database
+that is automatically removed after execution.
+
+### Integrated Frontend Build
+
+Executed:
+
+```powershell
+npm.cmd run build
+```
+
+Results:
+
+- Vite v8.4.4
+- 1,956 modules transformed
+- Build completed in 984 ms
+- Production build successful
+
+### End-to-End Functional Verification
+
+Manually tested the integrated frontend, backend
+and MongoDB database through the browser.
 
 | Test | Result |
 |---|---|
 | MongoDB connectivity | Passed |
 | Backend health endpoint | Passed |
-| Authentication automated tests | 8/8 Passed |
-| Initial frontend production build | Passed |
 | Backend syntax checks | Passed |
-| Integrated frontend production build | Pending |
-| Registration and login | Pending |
-| Application CRUD | Pending |
-| Search and status filtering | Pending |
-| Dashboard statistics | Pending |
-| Database persistence | Pending |
-| Cross-user data isolation | Pending |
-| Automated CRUD and dashboard tests | Pending |
-| Final screenshots | Pending |
+| Integrated frontend production build | Passed |
+| User registration | Passed |
+| User login and logout | Passed |
+| Session persistence | Passed |
+| Protected route access | Passed |
+| Application creation | Passed |
+| Application details | Passed |
+| Application editing | Passed |
+| Application deletion | Passed |
+| Company and job role search | Passed |
+| Status filtering | Passed |
+| Combined search and filtering | Passed |
+| Dashboard statistics | Passed |
+| Donut chart visualization | Passed |
+| Recent applications | Passed |
+| Database persistence | Passed |
+| Cross-user data isolation | Passed |
+| Automated authentication tests | 8/8 Passed |
+| Automated application and dashboard tests | 7/7 Passed |
+
+User isolation was independently verified using two
+separate accounts with different application records.
+
+### Screenshots
+
+Captured seven screenshots from the integrated application:
+
+- Login page
+- Registration page
+- Dashboard
+- My Applications page
+- Add Application modal
+- Edit Application modal
+- Application Details modal
+
+Screenshots are stored in docs/screenshots/ and
+referenced in README.md.
 
 ### Documentation
 
-- README with project overview and setup instructions.
-- Architecture documentation.
-- Project context and implementation details.
-- Development log with AI assistance and verification.
-- Environment variable template.
+- Updated README with verified testing results.
+- Maintained architecture and project context documentation.
+- Documented the ownership validation fix.
+- Recorded AI assistance and independent verification.
+- Added final application screenshots.
 
-## Known Limitations
+### Outcome
 
-- Login rate limiting is not implemented.
-- Logout does not revoke previously copied JWTs before
-  their expiration.
-- Production deployment is outside the assessment scope.
-- Local MongoDB is required for the documented setup.
+All 15 automated backend tests passed, the integrated
+frontend build succeeded and the planned manual
+end-to-end workflows were verified successfully.
+
+The application was fully tested within the defined
+functional scope.
+
+
 
 ## Development Summary
 
@@ -306,12 +409,24 @@ and authentication implementation.
 v0 generated the initial frontend interface.
 
 ChatGPT assisted with troubleshooting, documentation,
-application APIs and frontend-backend integration.
+application APIs, frontend-backend integration and
+validation debugging.
 
 AI-generated changes were reviewed and independently
-verified where possible. Unperformed tests are not
-represented as successful.
+verified through automated tests, production builds,
+API testing and manual browser testing.
+
+Final verification results:
+
+- 15/15 automated backend tests passed.
+- Integrated frontend production build passed.
+- Planned end-to-end functional workflows verified.
+- User isolation and database persistence verified.
+- Seven application screenshots captured.
+
+The final integrated verification and ownership validation
+improvement were completed after the initial submission.
 
 The project demonstrates full-stack MERN development,
-REST API integration, authentication, database management
-and AI-assisted software development.
+REST API integration, authentication, database management,
+software testing and AI-assisted software development.

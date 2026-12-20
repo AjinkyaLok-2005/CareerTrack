@@ -71,6 +71,10 @@ function validateInput(body, partial = false) {
     }
   }
 
+  if (Object.hasOwn(body, 'userId')) {
+    errors.userId = 'Application ownership cannot be specified or modified'
+  }
+
   for (const field of allowedFields) {
     if (Object.hasOwn(body, field)) {
       if (typeof body[field] !== 'string') {
